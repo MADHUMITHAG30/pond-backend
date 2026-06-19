@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Test Button</h2>
+
+<button onclick="sendData()">Click Me</button>
+
+<script>
+function sendData() {
+    alert("Button clicked");
+    fetch("https://quail-handlebar-manor.ngrok-free.dev/api/upload") {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            waterLevel: 80,
+            temperature: 28
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert(data.message);
+        console.log(data);
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Error connecting to backend");
+    });
+}
+</script>
+
+</body>
+</html>
